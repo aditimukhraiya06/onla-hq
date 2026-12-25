@@ -7,7 +7,6 @@ export async function middleware(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // If the Supabase settings are missing, go to login instead of showing a 500 error.
   if (!url || !key) {
     return isLogin ? NextResponse.next() : NextResponse.redirect(new URL("/login", req.url));
   }
